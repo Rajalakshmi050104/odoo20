@@ -1,0 +1,28 @@
+.o_gantt_view_selector,
+#view-selector {
+    border:none;
+    background-color:#EEEEEE;
+    color: #505050;
+    font-weight: 500;
+    font-size: 13px;
+    padding: 6px 7px;
+    border-radius: 10px;
+    text-align-last: center;
+}
+.vis-group {
+    min-height:35px !important;
+    .vis-delete {
+        display: flex;
+        align-items: center;
+    }
+}
+.vis-today {
+    background:#e7f7021a;
+    color: #000 !important;
+}
+.vis-saturday{
+    background:#aba4a41a;
+}
+.vis-sunday{
+    background:#aba4a41a;
+}

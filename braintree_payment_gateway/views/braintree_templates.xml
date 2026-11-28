@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="inline_form">
+        <div name="o_braintree_form" class="o_braintree_form text-muted small">
+            <span>You will complete your card payment securely via the Braintree Drop-in modal with email OTP verification.</span>
+        </div>
+    </template>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_hr_wps_user,access.hr.wps.user,hr.wps,base.group_user,crud,
+access_wps_bank_user,access.wps.bank.user,wps.bank,base.group_user,r,
+access_wps_bank_payroll_user,access.wps.bank.payroll.user,wps.bank,hr_payroll.group_hr_payroll_user,crud,

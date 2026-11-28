@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- wps.bank form view -->
+    <record id="wps_bank_view_form" model="ir.ui.view">
+        <field name="name">wps.bank.view.form</field>
+        <field name="model">wps.bank</field>
+        <field name="arch" type="xml">
+            <form string="Bank">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="bic"/>
+                            <field name="routing_code"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- wps.bank list view -->
+    <record id="wps_bank_view_list" model="ir.ui.view">
+        <field name="name">wps.bank.view.list</field>
+        <field name="model">wps.bank</field>
+        <field name="arch" type="xml">
+            <list string="Banks">
+                <field name="name"/>
+                <field name="bic"/>
+                <field name="routing_code"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- wps.bank action -->
+    <record id="wps_bank_action" model="ir.actions.act_window">
+        <field name="name">Banks</field>
+        <field name="res_model">wps.bank</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new bank with WPS routing code.
+            </p>
+        </field>
+    </record>
+
+    <!-- wps.bank menu -->
+    <menuitem id="menu_wps_bank"
+              name="Banks"
+              parent="hr_payroll.menu_hr_payroll_configuration"
+              action="wps_bank_action"
+              sequence="55"/>
+</odoo>

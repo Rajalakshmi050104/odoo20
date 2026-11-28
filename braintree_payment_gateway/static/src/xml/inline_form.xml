@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="braintree_payment_gateway.dropin_ui">
+        <div class="modal fade o_braintree_modal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content border-0 shadow-lg">
+                    <div class="modal-header d-flex justify-content-between align-items-center bg-primary text-white">
+                        <h4 class="modal-title mb-0">Secure Payment</h4>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body p-4">
+                        <div class="o_braintree_dropin_container"></div>
+
+                        <div class="o_braintree_email_section mt-3 p-3 border rounded bg-light">
+                            <label for="o_braintree_email_input" class="small fw-bold">Verification Email</label>
+                            <input type="email" id="o_braintree_email_input" class="form-control o_braintree_email_input" placeholder="email@example.com"/>
+                            <p class="text-muted mt-2 mb-0 small">
+                                A 6-digit verification code will be sent to this email address.
+                            </p>
+                        </div>
+
+                        <div class="o_braintree_otp_section mt-4 p-3 border rounded bg-light d-none">
+                            <h6 class="mb-3 text-primary">Enter Verification Code</h6>
+                            <input type="text" class="form-control form-control-lg text-center fw-bold o_braintree_otp_input" maxlength="6" placeholder="000000"/>
+
+                            <div class="text-danger small mt-2 d-none o_braintree_otp_error">
+                                Invalid verification code. Please try again.
+                            </div>
+
+                            <div class="d-grid gap-2 mt-3">
+                                <button type="button" class="btn btn-primary o_braintree_verify_otp_btn">
+                                    Verify OTP
+                                </button>
+                                <button type="button" class="btn btn-link btn-sm text-decoration-none o_braintree_resend_otp_btn">
+                                    Resend Code
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-danger small mt-3 mb-0 d-none o_braintree_modal_alert" role="alert"></div>
+
+                        <div class="mt-4 d-grid">
+                            <button type="button" class="btn btn-primary btn-lg py-3 shadow-sm o_braintree_request_otp_btn">
+                                Confirm &amp; Send OTP
+                            </button>
+
+                            <button type="button" class="btn btn-success btn-lg py-3 shadow-sm d-none o_braintree_pay_btn">
+                                <i class="fa fa-lock me-2"></i>Pay Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer bg-light border-0 py-2 justify-content-center">
+                        <small class="text-muted">
+                            <i class="fa fa-shield me-1"></i>Secure encrypted transaction
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

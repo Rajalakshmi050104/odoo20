@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Manufacturing Order gantt view -->
+    <record id="mrp_production_view_gantt" model="ir.ui.view">
+        <field name="name">mrp.production.view.gantt</field>
+        <field name="model">mrp.production</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <gantt string="Manufacturing Order"
+                   date_start="date_start"
+                   date_stop="date_finished"
+                   default_group_by="product_id">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="date_finished"/>
+                <field name="date_start"/>
+                <field name="product_id"/>
+            </gantt>
+        </field>
+    </record>
+    <!-- window action of manufacturing order-->
+    <record id="mrp.mrp_production_action" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,graph,form,calendar,gantt</field>
+    </record>
+</odoo>

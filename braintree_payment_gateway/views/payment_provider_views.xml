@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_view_form" model="ir.ui.view">
+        <field name="name">payment.provider.form.inherit.braintree</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+                <field name="merchant_id"
+                       invisible="code != 'braintree'"
+                       required="code == 'braintree' and is_live"/>
+                <field name="public_key"
+                       invisible="code != 'braintree'"
+                       required="code == 'braintree' and is_live"/>
+                <field name="private_key"
+                       widget="password"
+                       invisible="code != 'braintree'"
+                       required="code == 'braintree' and is_live"/>
+            </group>
+            <group name="provider_config" position="inside">
+                <group string="Currency Settings" invisible="code != 'braintree'">
+                    <field name="is_multi_currency_enabled"/>
+                    <field name="default_merchant_account_id"/>
+                    <field name="merchant_account_ids" invisible="not is_multi_currency_enabled">
+                        <list editable="bottom">
+                            <field name="merchant_account_id"/>
+                            <field name="currency_id"/>
+                        </list>
+                    </field>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <!-- Braintree Merchant Account Views -->
+    <record id="braintree_merchant_account_view_form" model="ir.ui.view">
+        <field name="name">braintree.merchant.account.view.form</field>
+        <field name="model">braintree.merchant.account</field>
+        <field name="arch" type="xml">
+            <form string="Braintree Merchant Account">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="merchant_account_id"/>
+                            <field name="currency_id"/>
+                            <field name="provider_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="braintree_merchant_account_view_list" model="ir.ui.view">
+        <field name="name">braintree.merchant.account.view.list</field>
+        <field name="model">braintree.merchant.account</field>
+        <field name="arch" type="xml">
+            <list string="Braintree Merchant Accounts">
+                <field name="merchant_account_id"/>
+                <field name="currency_id"/>
+                <field name="provider_id"/>
+            </list>
+        </field>
+    </record>
+</odoo>

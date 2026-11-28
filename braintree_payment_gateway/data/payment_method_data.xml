@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Note for Odoo 20: payment.method uses provider_id (Many2one to payment.provider)
+         as per standard Odoo 20 payment module architecture (e.g. payment_demo, payment_stripe).
+         The inverse relationship is payment_method_ids on payment.provider. -->
+    <record id="payment_method_braintree" model="payment.method">
+        <field name="name">Braintree</field>
+        <field name="code">braintree</field>
+        <field name="sequence">3</field>
+        <field name="provider_id" ref="braintree_payment_gateway.payment_provider_braintree"/>
+        <field name="image"
+               type="bytes"
+               file="braintree_payment_gateway/static/src/img/braintree-badge-dark.png"/>
+        <field name="support_tokenization">False</field>
+        <field name="support_express_checkout">False</field>
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">partial</field>
+    </record>
+</odoo>

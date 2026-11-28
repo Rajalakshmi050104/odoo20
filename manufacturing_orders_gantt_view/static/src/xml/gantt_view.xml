@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="manufacturing_orders_gantt_view.GanttView" owl="1">
+        <div t-att-class="this.className">
+            <Layout className="this.model.useSampleModel ? 'o_view_sample_data' : ''" display="this.display">
+                <t t-set-slot="control-panel-buttons">
+                    <t t-if="!this.env.inDialog and this.activeActions.create">
+                        <button type="button"
+                                class="btn btn-primary o_list_button_add"
+                                data-hotkey="c"
+                                t-on-click="() => this.props.createRecord()"
+                                data-bounce-button="">
+                            New
+                        </button>
+                    </t>
+                </t>
+                <t t-set-slot="control-panel-actions">
+                    <SearchBar toggler="this.searchBarToggler"/>
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-component="this.searchBarToggler.component" t-props="this.searchBarToggler.props"/>
+                </t>
+                <t t-set-slot="control-panel-additional-actions">
+                    <CogMenu/>
+                </t>
+                <t t-component="this.props.Renderer"
+                    list="this.model.root"
+                    archInfo="this.props.archInfo"
+                    Compiler="this.props.Compiler"
+                    readonly="true"
+                    openRecord.bind="this.openRecord"
+                    layoutChanged.bind="this.layoutChanged"
+                    noContentHelp="this.props.info.noContentHelp"
+                />
+            </Layout>
+        </div>
+    </t>
+    <div t-name="manufacturing_orders_gantt_view.GanttRenderer" t-ref="this.rootRenderer" owl="1">
+        <div class="d-flex gap-1 o_calendar_navigation_buttons">
+            <button class="btn btn-secondary mx-1 o_calendar_button_today"
+                    t-on-click="() => this.today()">
+                Today
+            </button>
+            <button class="btn btn-secondary btn-sm d-none d-md-block o_calendar_button_prev"
+                    title="Previous"
+                    aria-label="Previous"
+                    value="Previous"
+                    t-on-click.stop="this.prev">
+                <i class="oi" data-icon="west"/>
+            </button>
+            <div style="width:5%;">
+                <select id="view-selector" class="form-select o_gantt_view_selector"
+                        t-on-change="(ev) => this.updateViewMode(ev.target.value)">
+                    <option value="Day">Day</option>
+                    <option value="Week" selected="true">Week</option>
+                    <option value="Month">Month</option>
+                    <option value="Year">Year</option>
+                </select>
+            </div>
+            <button class="btn btn-secondary btn-sm d-none d-md-block o_calendar_button_next"
+                    title="Next"
+                    aria-label="Next"
+                    value="Next"
+                    t-on-click.stop="this.next">
+                <i class="oi" data-icon="east"/>
+            </button>
+            <strong><div class="currentDate" style="padding: 5px 5px; width: 170px; text-align: center; background-color: lightgrey;" t-out="this.displayDate"/></strong>
+            </div>
+        <div id="manufacturing_orders_gantt_view_widget" style="height:82vh;overflow-y:auto;"/>
+    </div>
+</templates>
